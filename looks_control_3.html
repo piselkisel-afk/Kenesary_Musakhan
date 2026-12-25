@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>LOOKS CONTROL 3.0</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#30343d;--text:#f3f4f6;--muted:#a3a8b3;--accent:#c7f36b;--danger:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{padding:25px 18px 16px;max-width:760px;margin:auto}h1{font-size:25px;letter-spacing:1.4px;margin:0}header p{color:var(--muted);font-size:11px;letter-spacing:2px;margin:6px 0 0}
+main{max-width:760px;margin:auto;padding:0 14px}.section{display:none}.section.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.big{font-size:28px;font-weight:700;margin:8px 0}.muted{color:var(--muted)}button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--accent);color:#151710;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45}.habit{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit input{width:21px;height:21px;accent-color:var(--accent)}.habit span{flex:1}.pill{font-size:11px;color:var(--muted);background:var(--panel2);padding:5px 8px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);padding:13px;border-radius:14px}.stat strong{display:block;font-size:22px;margin-top:5px}.nav{position:fixed;bottom:0;left:0;right:0;background:#17191e;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);padding:8px 6px;font-size:11px;min-width:0}.nav button.active{color:var(--accent)}input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;margin:7px 0}textarea{min-height:82px;resize:vertical}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photo-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--panel2)}.month{font-size:19px;font-weight:700}.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.daygrid div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--panel2);font-size:11px;color:var(--muted)}.daygrid .done{background:#39452a;color:var(--accent)}.daygrid .today{outline:1px solid var(--accent)}.advice{padding:12px;background:var(--panel2);border-radius:12px;margin:8px 0}.small{font-size:12px;color:var(--muted);line-height:1.5}.notice{font-size:12px;color:var(--muted);line-height:1.5;border-left:2px solid var(--accent);padding-left:10px}.empty{color:var(--muted);text-align:center;padding:22px 8px}.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>LOOKS CONTROL <span style="color:var(--accent)">3.0</span></h1><p>PERSONAL CARE SYSTEM</p></header>
+<main>
+<section id="home" class="section active">
+ <div class="card"><div class="eyebrow" id="todayLabel">Сегодня</div><div class="row"><div><div class="big" id="progressText">0 / 7</div><div class="muted">привычек выполнено</div></div><span class="pill" id="progressPct">0%</span></div><div style="height:7px;background:var(--panel2);border-radius:9px;margin-top:15px;overflow:hidden"><div id="progressBar" style="height:100%;width:0;background:var(--accent);border-radius:9px"></div></div></div>
+ <div class="card"><div class="row"><b>Ежедневные привычки</b><span class="pill">7 привычек</span></div><div id="habits"></div></div>
+ <div class="grid"><div class="stat"><span class="eyebrow">Фотоархив</span><strong id="photoCount">0</strong><span class="small">сохранённых фото</span></div><div class="stat"><span class="eyebrow">Отчёты</span><strong id="reportCount">0</strong><span class="small">месяцев с данными</span></div></div>
+</section>
+<section id="photos" class="section">
+ <div class="card"><div class="eyebrow">Face journal</div><h2>Фотоархив</h2><p class="small">Добавляй фото при похожем освещении и с одинакового расстояния. Сравнение показывает визуальную динамику, а не диагноз.</p><label class="small">Добавить фото<input id="photoInput" type="file" accept="image/*" capture="environment"></label><input id="photoNote" placeholder="Заметка (например: декабрь, анфас)"><button id="savePhoto">Сохранить фото</button><div id="photoStatus" class="small"></div></div>
+ <div class="card"><div class="row"><b>Сохранённые фотографии</b><span class="pill">на этом устройстве</span></div><div id="photoList" class="photo-grid"></div><div id="photoEmpty" class="empty">Пока фотографий нет.</div></div>
+</section>
+<section id="calendar" class="section">
+ <div class="card"><div class="row"><b>Календарь привычек</b><select id="calendarHabit" style="width:58%;margin:0"></select></div><div class="row" style="margin-top:16px"><button class="secondary" id="prevMonth">←</button><div class="month" id="calendarTitle"></div><button class="secondary" id="nextMonth">→</button></div><div class="daygrid" id="calendarGrid"></div><p class="small">Отмеченные дни показывают выполнение выбранной привычки. Пустые дни — пропуск или отсутствие отметки.</p></div>
+</section>
+<section id="advisor" class="section">
+ <div class="card"><div class="eyebrow">Care knowledge</div><h2>База советов</h2><p class="small">Короткие справочные советы без генеративного ИИ. Выбери тему и найди нужный материал.</p><select id="adviceCategory"><option value="all">Все темы</option><option value="skin">Уход за кожей</option><option value="hair">Волосы</option><option value="training">Тренировки</option><option value="habits">Привычки</option><option value="nutrition">Питание</option></select><input id="adviceSearch" placeholder="Поиск по советам"><div id="adviceList"></div></div>
+</section>
+<section id="reports" class="section">
+ <div class="card"><div class="eyebrow">Monthly report</div><h2>Месячный отчёт</h2><div class="row"><button class="secondary" id="reportPrev">←</button><b id="reportMonth"></b><button class="secondary" id="reportNext">→</button></div><div class="grid" style="margin-top:15px"><div class="stat"><span class="eyebrow">Выполнено</span><strong id="reportDone">0</strong></div><div class="stat"><span class="eyebrow">Процент</span><strong id="reportRate">0%</strong></div><div class="stat"><span class="eyebrow">Фото</span><strong id="reportPhotos">0</strong></div><div class="stat"><span class="eyebrow">Пропуски</span><strong id="reportMissed">0</strong></div></div><h3>По привычкам</h3><div id="reportHabits"></div><p class="notice">Отчёт отражает только твои отметки и фотографии. Он не оценивает внешность и не ставит медицинских диагнозов.</p><button id="exportData" class="secondary">Экспортировать резервную копию</button></div>
+ <div class="card"><b>Сравнение месяцев</b><p class="small">Сравни количество выполненных привычек и фотоархив двух месяцев.</p><div class="row"><select id="compareA"></select><select id="compareB"></select></div><div id="compareResult" class="small">Сначала накопи данные за два месяца.</div></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-tab="home">Главная</button><button data-tab="photos">Фото</button><button data-tab="calendar">Календарь</button><button data-tab="advisor">Советы</button><button data-tab="reports">Отчёты</button>
+</nav>
+<script>
+const KEY='looks-control-3-data';
+const defaultHabits=['Утренний уход за кожей','Вечерний уход за кожей','Гигиена полости рта','Достаточно воды','Движение или прогулка','Растяжка / разминка','Соблюдение режима сна'];
+let data={checks:{},photos:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const habits=defaultHabits;
+const today=new Date();let calDate=new Date(today.getFullYear(),today.getMonth(),1),reportDate=new Date(today.getFullYear(),today.getMonth(),1);
+const $=id=>document.getElementById(id);
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const monthName=d=>d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+function completed(date,idx){return !!data.checks[date]?.[idx]}
+function renderHome(){
+ $('todayLabel').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ let n=habits.filter((_,i)=>completed(keyDate(today),i)).length;
+ $('progressText').textContent=`${n} / ${habits.length}`;$('progressPct').textContent=Math.round(n/habits.length*100)+'%';$('progressBar').style.width=n/habits.length*100+'%';
+ $('habits').innerHTML=habits.map((h,i)=>`<label class="habit"><input type="checkbox" data-habit="${i}" ${completed(keyDate(today),i)?'checked':''}><span>${h}</span></label>`).join('');
+ $('habits').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{let d=keyDate(today);data.checks[d]??={};data.checks[d][el.dataset.habit]=el.checked;save();renderAll()}));
+ $('photoCount').textContent=data.photos.length;$('reportCount').textContent=new Set(Object.keys(data.checks).map(x=>x.slice(0,7))).size;
+}
+function renderPhotos(){
+ $('photoCount').textContent=data.photos.length;$('photoEmpty').classList.toggle('hidden',data.photos.length>0);
+ $('photoList').innerHTML=data.photos.map((p,i)=>`<div><img src="${p.url}" alt="Сохранённое фото"><div class="small">${p.date}<br>${escapeHtml(p.note||'Без заметки')}<br><button class="secondary" data-delphoto="${i}" style="padding:6px 8px;margin-top:5px">Удалить</button></div></div>`).join('');
+ $('photoList').querySelectorAll('[data-delphoto]').forEach(b=>b.onclick=()=>{if(confirm('Удалить это фото?')){data.photos.splice(+b.dataset.delphoto,1);save();renderAll()}});
+}
+function renderCalendar(){
+ $('calendarHabit').innerHTML=habits.map((h,i)=>`<option value="${i}">${h}</option>`).join('');
+ const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),offset=(first+6)%7,days=new Date(y,m+1,0).getDate();
+ $('calendarTitle').textContent=monthName(calDate);let cells=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div style="background:transparent">${x}</div>`);
+ for(let i=0;i<offset;i++)cells.push('<div></div>');
+ for(let d=1;d<=days;d++){let dt=new Date(y,m,d),done=completed(keyDate(dt),+$('calendarHabit').value||0);cells.push(`<div class="${done?'done':''} ${keyDate(dt)===keyDate(today)?'today':''}">${d}${done?' ✓':''}</div>`)}
+ $('calendarGrid').innerHTML=cells.join('');
+}
+const advice=[
+['skin','Базовый уход','Обычно достаточно мягкого очищения, увлажнения и защиты от солнца. Вводи новые средства по одному.'],
+['skin','Если кожа раздражена','Временно упрости уход: мягкое очищение и нейтральный увлажняющий крем. При стойком раздражении обратись к дерматологу.'],
+['skin','Фото для сравнения','Снимай при одинаковом освещении, без фильтров и с одинакового расстояния. Одно фото не показывает диагноз.'],
+['hair','Уход за волосами','Используй подходящий шампунь по мере загрязнения и не растирай волосы полотенцем слишком сильно.'],
+['training','Техника важнее скорости','Выполняй движения контролируемо, без боли. Начинай с комфортного объёма и оставляй время на восстановление.'],
+['training','Восстановление','Чередуй нагрузку и отдых. Если появляется боль, головокружение или необычная слабость — остановись и скажи взрослому.'],
+['habits','Как закрепить привычку','Привяжи её к уже существующему действию: например, вечерний уход сразу после чистки зубов.'],
+['nutrition','Питание','Старайся регулярно есть разнообразную пищу и не пропускать приёмы еды ради внешности или тренировок.']
+];
+function renderAdvisor(){let cat=$('adviceCategory').value,q=$('adviceSearch').value.toLowerCase();let arr=advice.filter(a=>(cat==='all'||a[0]===cat)&&(a[1]+' '+a[2]).toLowerCase().includes(q));$('adviceList').innerHTML=arr.map(a=>`<div class="advice"><b>${a[1]}</b><p class="small">${a[2]}</p></div>`).join('')||'<div class="empty">Ничего не найдено.</div>'}
+function monthStats(d){let prefix=monthKey(d),days=Object.keys(data.checks).filter(k=>k.startsWith(prefix));let total=0,by=habits.map(()=>0);days.forEach(day=>habits.forEach((_,i)=>{if(completed(day,i)){total++;by[i]++}}));let photoCount=data.photos.filter(p=>p.date.startsWith(prefix)).length;return{total,by,photoCount,days:days.length,rate:days.length?Math.round(total/(days.length*habits.length)*100):0,missed:Math.max(0,days.length*habits.length-total)}}
+function renderReports(){let s=monthStats(reportDate);$('reportMonth').textContent=monthName(reportDate);$('reportDone').textContent=s.total;$('reportRate').textContent=s.rate+'%';$('reportPhotos').textContent=s.photoCount;$('reportMissed').textContent=s.missed;$('reportHabits').innerHTML=habits.map((h,i)=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${h}</span><b>${s.by[i]}</b></div>`).join('');
+ let months=[...new Set([...Object.keys(data.checks).map(k=>k.slice(0,7)),...data.photos.map(p=>p.date.slice(0,7)),monthKey(today)])].sort();let opts=months.map(m=>`<option value="${m}">${new Date(m+'-01T00:00:00').toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</option>`).join('');$('compareA').innerHTML=opts;$('compareB').innerHTML=opts;$('compareA').value=months[Math.max(0,months.length-2)];$('compareB').value=months[months.length-1];compareMonths();}
+function compareMonths(){let a=$('compareA').value,b=$('compareB').value;if(!a||!b)return;let sa=monthStats(new Date(a+'-01T00:00:00')),sb=monthStats(new Date(b+'-01T00:00:00'));$('compareResult').innerHTML=`<div class="grid"><div class="stat">${a}<strong>${sa.total}</strong><span class="small">выполнений · ${sa.photoCount} фото</span></div><div class="stat">${b}<strong>${sb.total}</strong><span class="small">выполнений · ${sb.photoCount} фото</span></div></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderHome();renderPhotos();renderCalendar();renderReports()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='calendar')renderCalendar()});
+$('calendarHabit').onchange=renderCalendar;$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+$('reportPrev').onclick=()=>{reportDate.setMonth(reportDate.getMonth()-1);renderReports()};$('reportNext').onclick=()=>{reportDate.setMonth(reportDate.getMonth()+1);renderReports()};$('compareA').onchange=compareMonths;$('compareB').onchange=compareMonths;
+$('adviceCategory').onchange=renderAdvisor;$('adviceSearch').oninput=renderAdvisor;
+let pendingPhoto=null;$('photoInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){$('photoStatus').textContent='Файл больше 8 МБ. Выбери фото меньшего размера.';return}pendingPhoto=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});$('photoStatus').textContent='Фото готово к сохранению.'};
+$('savePhoto').onclick=()=>{if(!pendingPhoto){$('photoStatus').textContent='Сначала выбери фото.';return}data.photos.push({url:pendingPhoto,date:keyDate(today),note:$('photoNote').value});try{save();pendingPhoto=null;$('photoInput').value='';$('photoNote').value='';$('photoStatus').textContent='Сохранено на этом устройстве.';renderAll()}catch(e){$('photoStatus').textContent='Не удалось сохранить. Возможно, закончилось место в браузере.'}};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='looks-control-backup.json';a.click();URL.revokeObjectURL(url)};
+renderAdvisor();renderAll();
+</script>
+</body></html>
